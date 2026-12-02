@@ -9,6 +9,15 @@ Every year, people all around the world are throwing too much garbage into the w
 ### How We Built It 👷
 For this project, we used Flask, as well as HTML, CSS, and JS, to create the website. We used Python for a lot of the backend integration, including manipulating the images, and calling the APIs. We used a pre-trained model for our image detection due to the lack of time and since training our own would require many resources that we don’t possess. Once we identified the material, we passed that material into a prompt we engineered into the OpenAI API, which gets a response from a gpt-3.5 model to give users advice on how to properly dispose of this object, as well as possible side effects when that object is improperly disposed of.
 
+### Outdated Dependencies ⚠️
+This project was built quickly as a hackathon prototype and is **no longer actively maintained**. Parts of it rely on outdated tools and APIs, so it will not work out of the box today:
+ 
+- **Legacy OpenAI API:** `app.py` uses `openai.ChatCompletion.create`, which was removed in `openai` v1.0 and later. The code only works with an older release (e.g. `openai==0.28`), and newer versions of the package will raise an error.
+- **Older OpenAI model:** Disposal advice is generated with `gpt-3.5-turbo`, an older model that may be deprecated or replaced over time.
+- **Third-party Roboflow model:** Image classification depends on the public `garbage-classification-3` (version 2) project on Roboflow. If that project is changed, removed, or the `roboflow` package's API changes, predictions will fail.
+- **Prototype-level code:** The app runs Flask in debug mode and has minimal error handling (for example, it assumes the model always returns at least one prediction), so it is not suitable for production use.
+If you'd like to revive the project, updating to the current OpenAI SDK and a currently supported model, and re-checking the Roboflow model, are the best places to start.
+
 ### Moving Forward... 🔜
 1) **Training our own AI model instead of using a pre-trained model;** this will not only provide us with deeper knowledge of AI, but also may improve accuracy and expand the scope of objects **sustainify** will be able to classify
 2) **Mobile version of app to improve accessibility;** Creating a mobile app for **sustainify** will greatly improve usability, as most users will be on mobile devices 
